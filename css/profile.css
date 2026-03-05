@@ -1,0 +1,132 @@
+/* =========================================
+   8. MODAL & PROFIL STİLLERİ
+   ========================================= */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+.modal.active { display: flex; }
+.modal-content { background-color: #fff; padding: 30px; border-radius: 10px; width: 400px; max-width: 90%; position: relative; }
+.close-modal { position: absolute; top: 10px; right: 15px; color: #34495e; font-size: 28px; cursor: pointer; transition: 0.2s; }
+.close-modal:hover { color: #f1c40f; transform: scale(1.2); }
+.modal-content input { width: 100%; margin-top: 5px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+#saveSettingsBtn { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+
+.profile-card { background: white; max-width: 500px; margin: 20px auto; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; }
+.profile-avatar { width: 100px; height: 100px; background-color: #f1f1f1; border-radius: 50%; margin: 0 auto 15px; display: flex; justify-content: center; align-items: center; font-size: 3rem; color: #34495e; border: 3px solid #34495e; }
+.profile-name { margin: 0 0 30px; color: #34495e; font-size: 1.5rem; font-weight: bold; }
+.field-group label { display: block; margin: 8px 0; color: #777; font-size: 0.9rem; font-weight: 600; text-align: left; }
+.input-with-action { position: relative; display: flex; align-items: center; }
+.input-with-action input { width: 100%; padding: 12px; padding-right: 50px; background-color: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; color: #555; font-size: 1rem; outline: none; }
+.edit-btn { position: absolute; right: 5px; background: #34495e; color: white; border: none; width: 35px; height: 35px; border-radius: 6px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.2s; }
+.edit-btn:hover { background: #f1c40f; color: #34495e; }
+.save-btn { display: block; width: 55%; margin: 30px auto 0; padding: 12px; background-color: #34495e; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.save-btn:hover { background-color: #f1c40f; color: #34495e; transform: scale(1.05); }
+
+/* GÖZ İKONU */
+.relative-group { position: relative !important; display: flex; flex-direction: column; }
+.toggle-modal-pass { position: absolute; right: 15px; top: 38px; color: #999; cursor: pointer; font-size: 1rem; z-index: 10; }
+.toggle-modal-pass:hover { color: #34495e; }
+
+/* =========================================
+   SES SLIDER (HIZ AYARI)
+   ========================================= */
+.speed-control-wrapper { display: flex; align-items: center; gap: 15px; background: rgba(94, 52, 52, 0.05); padding: 20px 15px; border-radius: 12px; position: relative; }
+.slider-container { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; height: 30px; }
+.slider-container::before { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 4px; background: #34495e; border-radius: 5px; transform: translateY(-50%); z-index: 0; }
+.slider-stops { display: flex; justify-content: space-between; align-items: center; position: absolute; top: 50%; left: 0; width: 100%; transform: translateY(-50%); padding: 0; box-sizing: border-box; z-index: 1; pointer-events: none; }
+.stop { width: 7px; height: 7px; background: #ffffff; border: 2px solid #34495e; transform: rotate(45deg); box-shadow: 0 1px 2px rgba(0,0,0,0.15); position: relative; }
+.stop:first-child { left: 1px; }
+.styled-slider { -webkit-appearance: none; width: 100%; height: 4px; background: transparent; outline: none; margin: 0; position: absolute; top: 50%; left: 0; transform: translateY(-50%); z-index: 2; }
+.styled-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: #ffffff; border: 3px solid #34495e; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); margin-top: 0; transition: transform 0.2s ease; }
+.styled-slider::-webkit-slider-thumb:hover { transform: scale(1.15); background: #f1c40f; }
+.slider-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: #7f8c8d; margin-top: 35px; padding: 0; transition: all 0.3s; }
+.active-label { color: #34495e !important; font-weight: bold; transform: scale(1.2); }
+.test-voice-btn { width: 40px; height: 40px; border: none; border-radius: 50%; background-color: #34495e; color: #ffffff; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 5px rgba(0,0,0,0.2); transition: all 0.3s; }
+.test-voice-btn:hover { transform: scale(1.1); background-color: #f1c40f; color: #34495e; }
+.speed-label { display: flex; justify-content: center; align-items: center; gap: 10px; color: #002c58; font-weight: 600; margin-bottom: 10px; font-size: 1.1rem; }
+.speed-label i { margin-right: 5px; color: #34495e !important; font-size: 1.2rem; }
+
+/* =========================================
+   KLAVYE KISAYOLLARI MODALI
+   ========================================= */
+.hotkeys-open-btn { background-color: #34495e !important; color: white; margin-top: 25px; transition: all 0.3s ease; }
+.hotkeys-open-btn:hover { background-color: #f1c40f !important; color: #34495e !important; transform: scale(1.1); }
+.hotkeys-modal-content { width: 550px; max-width: 95%; }
+.hotkeys-title { color: #34495e; margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.hotkeys-desc { font-size: 0.85rem; color: #7f8c8d; margin-bottom: 20px; }
+#hotkeysListContainer { display: flex; flex-direction: column; gap: 15px; }
+.hotkey-row { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 12px 15px; border-radius: 8px; border: 1px solid #eee; }
+.hotkey-action-name { font-weight: 600; color: #2c3e50; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.hotkey-keys-area { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.kbd-badge { background-color: #ffffff; border: 1px solid #ccc; border-bottom: 3px solid #ccc; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; font-family: monospace; font-weight: bold; color: #333; display: flex; align-items: center; gap: 8px; }
+.kbd-badge i { color: #e74c3c; cursor: pointer; font-size: 0.85rem; transition: transform 0.2s; }
+.kbd-badge i:hover { transform: scale(1.3); }
+.add-key-btn { background: transparent; border: 1px dashed #34495e; color: #34495e; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; }
+.add-key-btn:hover { background: rgba(52, 73, 94, 0.1); }
+.add-key-btn.listening { background: #f1c40f; border-color: #f1c40f; color: #34495e; font-weight: bold; border-style: solid; animation: pulseListen 1s infinite; }
+@keyframes pulseListen { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.7); } 70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(241, 196, 15, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(241, 196, 15, 0); } }
+.hotkeys-reset-btn { width: 100%; margin-top: 25px; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 1rem; background-color: #34495e; color: white; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: all 0.3s ease; }
+.hotkeys-reset-btn:hover { background-color: #f1c40f; color: #34495e; transform: scale(1.02); }
+
+/* =========================================
+   MOBİL UYUMLULUK (Modal ve Kısayollar İçin)
+   ========================================= */
+@media (max-width: 768px) {
+    .modal-content.hotkeys-modal-content {padding: 20px 15px !important; width: 92% !important; box-sizing: border-box;}   
+    #hotkeysListContainer {max-height: 55vh; overflow-y: auto; overflow-x: hidden; padding-right: 5px;}
+    .hotkey-row {flex-direction: column !important; align-items: flex-start !important; gap: 10px; padding: 10px; width: 100%;box-sizing: border-box;}
+    .hotkey-keys-area {width: 100%; justify-content: flex-start !important;}
+    .hotkeys-title {font-size: 1.2rem;}
+    .hotkeys-desc {font-size: 0.8rem;}
+}
+
+/* =========================================
+   MOBİL UYUMLULUK (Modal ve Kısayollar İçin)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. STANDART MODALLAR (Email Değiştir, Şifre vb.) DARALTMA */
+    .modal-content { 
+        width: 85%; 
+        max-width: 320px; /* Kutuyu ve inputu asıl küçülten kısım! */
+        padding: 20px; 
+        border-radius: 12px; 
+    }
+
+    .modal-content input {
+        padding: 15px 12px; /* Kutunun yüksekliğini artırıp daha etli/dokunmaya uygun hale getirdik */
+        font-size: 16px !important; /* Karınca duasını iptal ettik, net ve standart boyuta çektik */
+        font-weight: 500; /* Yazılar daha tok ve dolgun dursun */
+        letter-spacing: 0.5px; /* Rakamlar/harfler arası çok hafif boşluk, okunabilirliği artırır */
+    }
+
+    /* 2. KLAVYE KISAYOLLARI MODALI (İstisna: O biraz daha geniş olmalı) */
+    .modal-content.hotkeys-modal-content {
+        padding: 20px 15px !important; 
+        width: 92% !important; 
+        max-width: 400px; /* Üstteki 320px kısıtlamasını bu modal için esnetiyoruz */
+        box-sizing: border-box;
+    }   
+    
+    #hotkeysListContainer {
+        max-height: 55vh; 
+        overflow-y: auto; 
+        overflow-x: hidden; 
+        padding-right: 5px;
+    }
+    
+    .hotkey-row {
+        flex-direction: column !important; 
+        align-items: flex-start !important; 
+        gap: 10px; 
+        padding: 10px; 
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .hotkey-keys-area {
+        width: 100%; 
+        justify-content: flex-start !important;
+    }
+    
+    .hotkeys-title {font-size: 1.2rem;}
+    .hotkeys-desc {font-size: 0.8rem;}
+}

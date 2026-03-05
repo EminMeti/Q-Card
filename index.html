@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="theme-color" content="#34495e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#34495e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="flip-card" id="cardElement">
+        <div class="flip-card-inner">
+            
+            <div class="flip-card-front">
+                <div class="logo-area">
+                    <div class="logo-area">
+                        <img src="assets/logo.png" alt="Q-Card Logo" style="height: 65px; object-fit: contain; margin-bottom: 5px;">
+                    </div>
+                </div>
+                <h1>Hoş Geldiniz</h1>
+                <p class="subtitle">Hesabınıza giriş yapın</p>
+                
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="loginEmail" placeholder="E-Posta Adresiniz">
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="loginPassword" placeholder="Şifreniz">
+                    <i class="fa-solid fa-eye toggle-password" id="toggleLoginPass"></i>
+                </div>
+
+                <button id="loginBtn">GİRİŞ YAP</button>
+                
+                <p class="switch-text">
+                    Hesabınız yok mu? <span class="link-text" id="showRegisterBtn">Kayıt Olun</span>
+                </p>
+                <div id="authMessage" class="auth-message"></div>
+            </div>
+
+            <div class="flip-card-back">
+                <div class="logo-area">
+                    <img src="assets/logo.png" alt="Q-Card Logo" style="height: 65px; object-fit: contain; margin-bottom: 0;">
+                </div>
+                <h1>Aramıza Katılın</h1>
+                <p class="subtitle">Yeni hesap oluşturun</p>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="registerName" placeholder="Adınız">
+                    <span class="required-star">*</span>
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-tag input-icon"></i>
+                    <input type="text" id="registerSurname" placeholder="Soyadınız">
+                    <span class="required-star">*</span>
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="registerEmail" placeholder="E-Posta Adresi">
+                    <span class="required-star">*</span>
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-phone input-icon"></i>
+                    <input type="tel" id="registerPhone" placeholder="Tel: 0 (5xx) ..." maxlength="19">
+                </div>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="registerPassword" placeholder="Şifre Belirleyin">
+                    <i class="fa-solid fa-eye toggle-password" id="toggleRegisterPass"></i>
+                </div>
+
+                <button id="registerBtn">KAYIT OL</button>
+
+                <p class="switch-text">
+                    Zaten üye misiniz? <span class="link-text" id="showLoginBtn">Giriş Yapın</span>
+                </p>
+                <div id="authMessageBack" class="auth-message"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="js/firebaseInit.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+            navigator.serviceWorker.register('service-worker.js').then(function(registration) {
+                // Kayıt başarılı, sessizce devam et
+            }, function(err) {
+                console.log('SW Hatası: ', err);
+            });
+            });
+        }
+    </script>
+
+</body>
+</html>

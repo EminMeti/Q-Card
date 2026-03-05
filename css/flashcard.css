@@ -1,0 +1,287 @@
+/* =========================================
+   6. FLASHCARD (SORU KARTI)
+   ========================================= */
+.card-container { 
+    width: 100%; 
+    height: 300px; 
+    perspective: 1000px; 
+    margin-bottom: 20px; 
+    overflow: visible; 
+}
+
+.flashcard { 
+    width: 100%; 
+    height: 100%; 
+    position: relative; 
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    transform-style: preserve-3d; 
+    cursor: pointer; 
+    will-change: transform; 
+}
+
+.flashcard.is-flipped { 
+    transform: rotateY(180deg); 
+}
+
+.card-face { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    -webkit-backface-visibility: hidden; 
+    backface-visibility: hidden; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+    margin-top: 15px; 
+    box-sizing: border-box; 
+    border-radius: 10px; 
+    font-size: 1.5em; 
+    text-align: center; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); 
+    overflow-y: auto; 
+    align-content: center; 
+    word-wrap: break-word; 
+}
+
+.card-front { 
+    background-color: #e9f0ff; 
+    color: #34495e; 
+    transform: rotateY(0deg); 
+}
+
+.card-back { 
+    background-color: #34495e; 
+    color: white; 
+    transform: rotateY(180deg); 
+}
+
+/* KART BUTONLARI */
+.card-controls { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    width: 100%; 
+    margin: 20px 0 15px 0; 
+    gap: 20px; 
+}
+
+.counter { 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    color: #555; 
+    min-width: 60px; 
+    text-align: center; 
+    margin-top: 15px;
+}
+
+.q-nav-button { 
+    background-color: #34495e; 
+    color: white; 
+    border: none; 
+    margin-top: 15px; 
+    border-radius: 50%; 
+    width: 40px; 
+    height: 40px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    cursor: pointer; 
+    transition: 0.2s; 
+    font-size: 1rem; 
+}
+
+.q-nav-button:hover { 
+    background-color: #202e3b; 
+    transform: scale(1.1); 
+}
+
+.action-icons { 
+    display: flex; 
+    justify-content: center; 
+    gap: 40px; 
+    margin-top: 25px; 
+}
+
+.action-button { 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 2.5em; 
+    color: #ccc; 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important; 
+    outline: none; 
+}
+
+.wrong-btn.active { color: #dc3545; }
+.star-btn.active { color: #ffc107; }
+
+/* KART BUTON EFEKTLERİ (Tıklama) */
+.star-btn:active { 
+    transform: scale(0.95); 
+    filter: drop-shadow(0 0 2px rgba(241, 196, 15, 1)); 
+}
+.wrong-btn:active { 
+    transform: scale(0.95); 
+    filter: drop-shadow(0 0 2px rgba(231, 76, 60, 1)); 
+}
+
+/* SESLİ OKUMA BUTONU */
+.speak-area { 
+    position: absolute; 
+    bottom: 15px; 
+    right: 15px; 
+    z-index: 20; 
+    padding: 5px; 
+}
+
+.speak-btn { 
+    background: none; 
+    border: none; 
+    color: #34495e; 
+    font-size: 1.4rem; 
+    cursor: pointer; 
+    opacity: 0.6; 
+    transition: all 0.3s ease; 
+}
+
+.speak-btn:hover { 
+    opacity: 1; 
+    color: #f1c40f; 
+    transform: scale(1.2); 
+}
+
+.card-back .speak-btn { color: rgba(255,255,255,0.8); }
+.card-back .speak-btn:hover { color: #f1c40f; }
+
+/* =========================================
+   7. REVIEW (GÖZDEN GEÇİRME) LİSTESİ
+   ========================================= */
+.review-list { 
+    margin-top: 20px; 
+    max-width: 900px; 
+    margin: 20px auto; 
+}
+
+.review-topic-group { margin-bottom: 25px; }
+
+.review-group-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 15px; 
+    margin-bottom: 10px; 
+    border-radius: 8px; 
+    border: 1px solid transparent; 
+}
+
+.review-group-header h3 { 
+    margin: 0; 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+}
+
+.review-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px; 
+    background: #fff; 
+    margin-bottom: 10px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+    border-left: 5px solid #ccc; 
+    transition: transform 0.2s; 
+}
+
+.review-item:hover { transform: translateY(-2px); }
+
+.review-content { 
+    flex: 1; 
+    padding-right: 20px; 
+}
+
+.review-question { 
+    font-weight: 600; 
+    margin: 0 0 5px 0; 
+    color: #333; 
+}
+
+.review-answer { 
+    margin: 0; 
+    color: #666; 
+    font-size: 0.95em; 
+}
+
+.delete-topic-btn { 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 1.2rem; 
+    padding: 5px; 
+    opacity: 0.7; 
+    transition: 0.2s; 
+}
+
+.delete-topic-btn:hover { 
+    opacity: 1; 
+    transform: scale(1.1); 
+}
+
+.delete-review-btn { 
+    background-color: white; 
+    border: 1px solid #ff4d4d; 
+    color: #ff4d4d; 
+    width: 36px; 
+    height: 36px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    transition: all 0.3s ease; 
+    flex-shrink: 0; 
+}
+
+.delete-review-btn:hover { 
+    background-color: #ff4d4d; 
+    color: white; 
+    transform: rotate(90deg); 
+}
+
+.theme-wrong .review-group-header { background-color: #ffeef0; color: #dc3545; border-color: #f5c6cb; }
+.theme-wrong .delete-topic-btn { color: #dc3545; }
+.theme-wrong .review-item { border-left: 4px solid #dc3545; }
+
+.theme-star .review-group-header { background-color: #fffcf0; color: #d39e00; border-color: #ffeeba; }
+.theme-star .delete-topic-btn { color: #ff4d4d; }
+.theme-star .review-item { border-left: 4px solid #ffc107; }
+
+/* =========================================
+   9. MOBİL UYUMLULUK
+   ========================================= */
+@media (max-width: 768px) {
+    .card-container { height: 350px; }
+    .card-face { font-size: 1.3em; }
+}
+
+/* SADECE BİLGİSAYARLARDA ÇALIŞAN KART BUTON HOVER EFEKTLERİ */
+@media (hover: hover) and (pointer: fine) {
+    .star-btn:hover { color: #f1c40f; transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.6)); }
+    .wrong-btn:hover { color: #e74c3c; transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.6)); }
+}
+
+/* =========================================
+   MOBİLDE BUTONLARA ÇİFT TIKLAMA (ZOOM) ENGELİ
+   ========================================= */
+button, 
+.action-button, 
+.nav-btn,
+.btn-icon,
+#nextBtn, 
+#prevBtn, 
+#starQuestionBtn, 
+#markWrongBtn {
+    /* Sadece tıklama/dokunma hareketine izin ver, double-tap zoom'u iptal et */
+    touch-action: manipulation;
+}

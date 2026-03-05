@@ -1,0 +1,136 @@
+/* =========================================
+   🎩 DRIVER.JS (SİHİRBAZ) Q-CARD ÖZEL TEMASI
+   ========================================= */
+
+/* Kutu Genel Tasarımı */
+.driver-popover {
+    background-color: #34495e !important; /* Lacivert Arkaplan */
+    color: #ecf0f1 !important; /* Beyaz/Gri Metin */
+    border-radius: 12px !important;
+    border: 2px solid #f1c40f !important; /* Sarı Çerçeve */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+    padding: 20px !important;
+    min-width: 320px !important; /* En az 320px olsun (Mobilde tam sığar) */
+    max-width: 450px !important; /* 300'den 450'ye çıkardık, kutu nefes alacak! */
+}
+
+/* Başlık */
+.driver-popover-title {
+    color: #f1c40f !important; /* Sarı Başlık */
+    font-size: 1.25rem !important;
+    font-weight: bold !important;
+    margin-bottom: 10px !important;
+}
+
+/* Açıklama Metni */
+.driver-popover-description {
+    color: #ecf0f1 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+}
+
+/* İleri / Geri Butonları Tasarımı (TÜM BUTONLARI EŞİTLİYORUZ) */
+.driver-popover-footer button {
+    background-color: #f1c40f !important; /* Sarı Buton */
+    color: #34495e !important; /* Lacivert Yazı */
+    text-shadow: none !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: bold !important;
+    
+    /* 🌟 SİHİRLİ EŞİTLEME KODLARI */
+    font-size: 14px !important; /* Hepsini aynı font boyutuna kilitledik */
+    height: 36px !important; /* Hepsini tam olarak aynı yüksekliğe sabitledik */
+    padding: 0 15px !important; /* İçeriği ortalamak için alt-üst boşluğu sıfırladık */
+    display: inline-flex !important;
+    align-items: center !important; /* Yazıları ve ikonları dikeyde tam ortalar */
+    justify-content: center !important;
+    
+    transition: 0.2s !important;
+}
+
+.driver-popover-footer button:hover {
+    transform: scale(1.05);
+    background-color: #f39c12 !important;
+}
+
+/* Kutu Çıkıntıları (Oklar) - Rengini Lacivert Yapıyoruz */
+.driver-popover-arrow-side-top { border-bottom-color: #34495e !important; }
+.driver-popover-arrow-side-bottom { border-top-color: #34495e !important; }
+.driver-popover-arrow-side-left { border-right-color: #34495e !important; }
+.driver-popover-arrow-side-right { border-left-color: #34495e !important; }
+
+/* Kütüphanenin kendi çarpı butonunu gizle */
+.driver-popover-close-btn { 
+    display: none !important; 
+}
+
+/* =========================================
+   ALT BİLGİ (FOOTER) KUSURSUZ HİZALAMASI
+   ========================================= */
+.driver-popover-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important; /* Sol ve Sağı ikiye ayırır */
+    margin-top: 15px !important;
+}
+
+/* 1. EN SOLDA: ATLA BUTONU (Sarı Arkaplan Geri Geldi!) */
+.driver-popover-footer .custom-skip-btn {
+    background-color: #f1c40f !important; /* Tekrar sapsarı yaptık */
+    border: none !important;
+    color: #34495e !important; /* Lacivert yazı */
+    cursor: pointer !important;
+    font-size: 0.95rem !important;
+    font-weight: bold !important;
+    padding: 8px 15px !important; /* Diğer butonlar gibi dolgun dursun */
+    border-radius: 6px !important; /* Köşeleri yuvarlattık */
+    margin: 0 !important;
+    transition: all 0.2s !important;
+}
+
+.driver-popover-footer .custom-skip-btn:hover {
+    background-color: #f39c12 !important; /* Üzerine gelince biraz daha koyu sarı olsun */
+    color: #34495e !important;
+    transform: scale(1.05) !important;
+}
+
+/* 2. EN SAĞDAKİ GRUP (Geri | Sayaç | İleri) */
+.driver-popover-navigation-btns {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 15px !important; /* Butonlar ve ortalarındaki sayacın nefes alma boşluğu */
+}
+
+/* 3. ARAYA ALINAN ADIM SAYACI (Örn: 1 of 9) */
+.driver-popover-progress-text {
+    margin: 0 !important; /* Eski itme kurallarını sıfırladık */
+    color: #95a5a6 !important;
+    font-size: 0.9rem !important;
+    font-weight: bold !important;
+}
+
+/* =========================================
+   🚀 MOBİL SIDEBAR "STACKING CONTEXT" KESİN ÇÖZÜMÜ
+   ========================================= */
+
+/* 1. Driver.js'in karanlık örtüsünü ve kutusunu evrenin en üstüne taşı */
+.driver-overlay { z-index: 999998 !important; }
+.driver-active-element { z-index: 999999 !important; }
+.driver-popover { z-index: 1000000 !important; }
+
+/* 2. Sihirbaz çalışırken Sidebar'ın çelik kasasını (Z-index zırhını) kır! */
+body.driver-active .sidebar,
+body:has(.driver-active-element) .sidebar {
+    transform: none !important;
+    will-change: auto !important;
+    backdrop-filter: none !important;
+    transition: none !important; /* Animasyon buglarını engeller */
+}
+
+/* Sidebar açıldığında mobilde ekranda düzgün dursun diye */
+body.driver-active .sidebar.active,
+body:has(.driver-active-element) .sidebar.active {
+    left: 0 !important;
+}

@@ -1,0 +1,288 @@
+/* --- TEMEL SIFIRLAMA --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+            background-color: #f4f7f9;
+        }
+
+        /* =========================================
+           1. ÜST HEADER (YENİ KUSURSUZ FLEX YAPISI)
+           ========================================= */
+        .admin-header {
+            height: 80px;
+            background-color: #34495e; 
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            flex-shrink: 0; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        /* Header'ı 3 Eşit Parçaya Böldük (Kusursuz Ortalama İçin) */
+        .header-left { flex: 1; display: flex; align-items: center; gap: 15px; }
+        
+        .header-title {
+            flex: 1;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .header-right { flex: 1; display: flex; justify-content: flex-end; }
+
+        /* Butonlar ve Logolar */
+        .header-left img {
+            width: 100%; 
+            max-width: 146.69px; 
+            height: auto; 
+            object-fit: contain;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: 0.2s;
+            background: rgba(255,255,255,0.1);
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.2); color: #f1c40f; }
+
+        .admin-menu-btn {
+            display: none; /* Masaüstünde gizli */
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        /* --- 2. ANA GÖVDE --- */
+        .admin-wrapper {
+            display: flex;
+            flex: 1; 
+            overflow: hidden; 
+        }
+
+        /* SOL PANEL */
+        .sidebar-panel {
+            width: 350px; 
+            background: white;
+            border-right: 1px solid #ddd;
+            display: flex; flex-direction: column;
+            flex-shrink: 0;
+            z-index: 5;
+        }
+
+        /* SAĞ PANEL */
+        .main-panel {
+            flex: 1; 
+            background-color: #ecf0f1;
+            display: flex; flex-direction: column;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .panel-head {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-shrink: 0;
+        }
+        .panel-head h3 { margin: 0; color: #2c3e50; font-size: 1.1rem; }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* --- LİSTE TASARIMLARI --- */
+        .topic-list { list-style: none; }
+        .topic-list li {
+            padding: 15px; border-bottom: 1px solid #f0f0f0;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.2s; font-size: 0.95rem; color: #333;
+        }
+        .topic-list li:hover { background-color: #f8f9fa; border-left: 4px solid #bdc3c7; padding-left: 11px; }
+        .topic-list li.active { background-color: #e9f0ff; border-left: 4px solid #3498db; padding-left: 11px; font-weight: bold; color: #2980b9; }
+
+        .question-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex; justify-content: space-between; align-items: flex-start;
+            border-left: 4px solid transparent;
+            transition: transform 0.2s;
+        }
+        .question-card:hover { transform: translateY(-2px); border-left-color: #3498db; }
+
+        .q-content { flex: 1; padding-right: 15px; }
+        .q-text { font-weight: bold; color: #2c3e50; margin-bottom: 8px; font-size: 1rem; }
+        .a-text { color: #27ae60; font-size: 0.95rem; display: flex; align-items: center; gap: 5px; }
+
+        .btn-icon {
+            border: none; width: 35px; height: 35px; border-radius: 6px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: white; transition: 0.2s; font-size: 1rem;
+        }
+        .btn-edit { background-color: #f1c40f; color: #2c3e50; }
+        .btn-edit:hover { background-color: #f39c12; }
+        .btn-del { background-color: #e74c3c; margin-left: 5px; }
+        .btn-del:hover { background-color: #c0392b; }
+        
+        .add-box { padding: 15px; background: #f8f9fa; border-bottom: 1px solid #ddd; display: flex; gap: 10px; flex-shrink: 0; }
+        .add-box input, .add-box textarea { 
+            flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; outline: none;
+        }
+        .add-box input:focus, .add-box textarea:focus { border-color: #3498db; }
+
+        .btn-add { 
+            background: #27ae60; color: white; border: none; padding: 0 20px; 
+            border-radius: 5px; cursor: pointer; font-weight: bold; 
+            display: flex; align-items: center; gap: 5px;
+        }
+        .btn-add:hover { background-color: #2ecc71; }
+
+        .overlay-msg {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(236, 240, 241, 0.8);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: #7f8c8d; font-size: 1.5rem; text-align: center;
+            z-index: 20;
+        }
+
+        /* --- MODAL --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(2px); }
+        .modal.active { display: flex; }
+        .modal-box { background: white; padding: 30px; border-radius: 10px; width: 500px; max-width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .modal-head { margin-bottom: 20px; font-size: 1.2rem; font-weight: bold; border-bottom: 2px solid #f1c40f; padding-bottom: 10px; display: inline-block; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; }
+        .form-group textarea, .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+
+        /* =========================================
+           SCROLLBAR AYARLARI
+           ========================================= */
+        .sidebar-panel .scroll-area::-webkit-scrollbar { width: 15px; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-track { background-color: #fff; border-radius: 0; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-thumb { background-color: #c1c1c1; border: 3.5px solid #fff; border-radius: 0; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-thumb:hover { background-color: #a8a8a8; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-button { display: block; height: 12px; background-color: #fff; background-repeat: no-repeat; background-position: center; background-size: 8px; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-button:hover { background-color: #dcdcdc; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-button:vertical:start:increment,
+        .sidebar-panel .scroll-area::-webkit-scrollbar-button:vertical:end:decrement { display: none; }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-button:vertical:start:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23666' d='M8 4l-6 8h12z'/%3E%3C/svg%3E"); }
+        .sidebar-panel .scroll-area::-webkit-scrollbar-button:vertical:end:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23666' d='M8 12l6-8H2z'/%3E%3C/svg%3E"); }
+
+        .main-panel .scroll-area { margin-top: 8px; margin-bottom: 8px; }
+        .main-panel .scroll-area::-webkit-scrollbar { width: 16px; }
+        .main-panel .scroll-area::-webkit-scrollbar-track { background-color: #fff; margin: 0; border-radius: 0; }
+        .main-panel .scroll-area::-webkit-scrollbar-thumb { background-color: #95a5a6; border-radius: 10px; border: 4px solid #fff; background-clip: content-box; min-height: 50px; }
+        .main-panel .scroll-area::-webkit-scrollbar-thumb:hover { background-color: #7f8c8d; border: 3px solid #fff; }
+        .main-panel .scroll-area::-webkit-scrollbar-button { display: block; height: 20px; background-color: #fff; background-repeat: no-repeat; background-position: center; background-size: 10px; }
+        .main-panel .scroll-area::-webkit-scrollbar-button:vertical:start:increment,
+        .main-panel .scroll-area::-webkit-scrollbar-button:vertical:end:decrement { display: none; }
+        .main-panel .scroll-area::-webkit-scrollbar-button:vertical:start:decrement { border-radius: 10px 10px 0 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%237f8c8d' d='M8 4l-6 8h12z'/%3E%3C/svg%3E"); }
+        .main-panel .scroll-area::-webkit-scrollbar-button:vertical:end:increment { border-radius: 0 0 10px 10px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%237f8c8d' d='M8 12l6-8H2z'/%3E%3C/svg%3E"); }
+        .main-panel .scroll-area::-webkit-scrollbar-button:hover { background-color: #ecf0f1; }
+
+        /* =========================================
+           FOOTER AYARLARI
+           ========================================= */
+        .app-footer {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+            color: #95a5a6;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            background-color: #f4f7f9;
+        }
+        .app-footer span { display: inline-block; transition: transform 0.3s ease; }
+        .app-footer:hover span { transform: translateY(-3px); }
+        .app-footer strong { color: #34495e; font-weight: 700; cursor: pointer; transition: color 0.3s; }
+        .app-footer strong:hover { color: #f1c40f; }
+        .footer-icon { color: #e74c3c; font-size: 0.85rem; margin: 0 4px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .footer-socials { margin-top: 8px; display: flex; justify-content: center; gap: 15px; padding-bottom: 5px; }
+        .social-link { color: #95a5a6; font-size: 1.1rem; transition: all 0.3s ease; text-decoration: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.03); }
+        .social-link:hover { transform: translateY(-3px); background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .social-link:hover .fa-instagram { color: #E1306C; }
+        .social-link:hover .fa-linkedin { color: #0077B5; }
+        .social-link:hover .fa-github { color: #333; }
+
+        /* =========================================
+           MOBİL UYUMLULUK (OFF-CANVAS SIDEBAR)
+           ========================================= */
+        @media (max-width: 768px) {
+            
+            /* 1. Header Düzeni - Flex 1'ler mobilde çok sıkışmasın diye ufalttık */
+            .admin-header { padding: 0 15px; }
+            .header-left { gap: 10px; }
+            .admin-menu-btn { display: block; margin-right: 0; padding: 6px 10px; }
+            .header-left img { height: 28px; } /* Mobilde logoyu biraz küçültüyoruz */
+            
+            .header-title { font-size: 1rem; white-space: nowrap; }
+            .back-btn span { display: none; } /* Sadece ok kalsın */
+            
+            /* 2. Admin Wrapper ve Paneller */
+            .admin-wrapper { flex-direction: column; }
+            
+            /* 3. SIDEBAR (Gizli ve Kayarak Gelir) */
+            .sidebar-panel {
+                position: fixed;
+                top: 0;
+                left: -100%; 
+                width: 80%;
+                max-width: 300px;
+                height: 100vh; 
+                z-index: 2000; 
+                box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+                transition: left 0.3s ease-in-out; 
+                border-right: none;
+            }
+
+            .sidebar-panel.active { left: 0; }
+
+            /* 4. Overlay */
+            .sidebar-overlay {
+                display: none; 
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 1500; 
+                backdrop-filter: blur(2px);
+            }
+            .sidebar-overlay.active { display: block; }
+
+            /* 5. Main Panel (Tam Ekran) */
+            .main-panel { width: 100%; flex: 1; padding: 15px; }
+            .main-panel .scroll-area::-webkit-scrollbar { width: 5px; }
+            .main-panel .scroll-area::-webkit-scrollbar-thumb { border: none; border-radius: 5px; }
+            .main-panel .scroll-area { margin-top: 0; margin-bottom: 0; }
+            .app-footer { padding-bottom: 20px; }
+        }

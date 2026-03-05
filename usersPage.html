@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="theme-color" content="#34495e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#34495e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Ayarları</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/flashcard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/logo2.png" alt="Q-Card Logo">
+            </div>
+            <div class="sidebar-header">
+                <div style="display: flex; align-items: center;">
+                    <h2>Konular</h2>
+                </div>
+                <div class="user-controls">
+                    <button id="homepageBtn" title="Anasayfaya Dön" class="icon-btn">
+                        <i class="fas fa-home"></i>
+                    </button>
+                    <button id="logoutBtn" title="Çıkış Yap" class="icon-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <ul id="topicList"></ul>
+        
+            <ul class="review-links sidebar-menu-group">
+                <h3>Gözden Geçir</h3>
+                <li class="review-link" data-view="wrong">
+                    <i class="fas fa-exclamation-triangle" style="color: #e74c3c;"></i> 
+                    <span>Yapamadıklarım</span>
+                </li>
+                <li class="review-link" data-view="star">
+                    <i class="fas fa-star" style="color: #f1c40f;"></i> 
+                    <span>Yıldızlı Sorular</span>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="content-wrapper" style="padding: 20px 20px 0 20px;">
+            <header class="header" style="margin-bottom: 0;">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+                <h1 id="topicTitle">Profil Bilgileri</h1>
+                
+                <div class="nav-controls">
+                    <button id="adminPanelBtn" class="admin-btn" style="display: none;" title="Yönetici Paneli">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+
+            <main class="profile-main">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    
+                    <h2 id="displayFullName" class="profile-name">Yükleniyor...</h2>
+
+                    <div class="profile-fields">
+                        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+                        <script type="text/javascript">
+                        (function(){
+                            emailjs.init("XJ-UWrrpf1XkSLCMK"); 
+                        })();
+                        </script>
+                        <div class="field-group">
+                            <div style="display: flex; align-items: baseline; margin-bottom: 8px;">
+                                <label style="margin-bottom: 0; margin-right: 8px;">Email Adresi</label>
+                                
+                                <span id="emailStatusArea" style="display: flex; align-items: center; gap: 8px;"></span>
+                            </div>
+
+                            <div class="input-with-action">
+                                <input type="email" id="displayEmail" readonly>
+                                <button class="edit-btn" onclick="openModal('emailModal')"><i class="fas fa-pen"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Telefon Numarası</label>
+                            <div class="input-with-action">
+                                <input type="text" id="displayPhone" value="0 (5xx) xxx xx xx" readonly>
+                                <button class="edit-btn" onclick="openModal('phoneModal')"><i class="fas fa-pen"></i></button>
+                            </div>
+                            <div id="recaptcha-container"></div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Şifre</label>
+                            <div class="input-with-action">
+                                <input type="password" id="displayPassword" value="********" readonly>
+                                <button class="edit-btn" onclick="openModal('passwordModal')"><i class="fas fa-pen"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="input-group" style="margin-top: 25px;">
+                            <label class="speed-label">
+                                <span><i class="fa-solid fa-gauge-high"></i> Sesli Okuma Hızı</span>
+                                <span id="speedValueLabel" style="color: #34495e;">1.0x</span>
+                            </label>
+
+                            <div class="speed-control-wrapper">
+                                <div class="slider-container">
+                                    <div class="slider-stops">
+                                        <div class="stop"></div>
+                                        <div class="stop"></div>
+                                        <div class="stop"></div>
+                                        <div class="stop"></div>
+                                        <div class="stop"></div>
+                                    </div>
+
+                                    <input type="range" id="voiceSpeedRange" class="styled-slider" min="1" max="5" step="1" value="3">
+                                    
+                                    <div class="slider-labels">
+                                        <span>0.25x</span>
+                                        <span>0.50x</span>
+                                        <span>1.0x</span>
+                                        <span>1.50x</span>
+                                        <span>2.0x</span>
+                                    </div>
+                                </div>
+
+                                <button type="button" id="testVoiceBtn" class="test-voice-btn" title="Sesi Test Et">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+
+                            <button type="button" id="openHotkeysBtn" class="save-btn hotkeys-open-btn">
+                                <i class="fas fa-keyboard"></i> Klavye Kısayolları
+                            </button>
+
+                            <div id="hotkeysModal" class="modal">
+                                <div class="modal-content hotkeys-modal-content">
+                                    <span class="close-modal" id="closeHotkeysBtn">&times;</span>
+                                    
+                                    <h2 class="hotkeys-title">
+                                        <i class="fas fa-keyboard"></i> Tuş Atamaları
+                                    </h2>
+                                    
+                                    <p class="hotkeys-desc">
+                                        Aynı işlem için birden fazla tuş atayabilirsiniz. Silmek için tuşun yanındaki (x) işaretine basın.
+                                    </p>
+
+                                    <div id="hotkeysListContainer"></div>
+
+                                    <button id="resetHotkeysBtn" class="hotkeys-reset-btn">
+                                        <i class="fas fa-undo"></i> Varsayılan Ayarlara Dön
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+            <footer class="app-footer" style="margin-top: 20px;">
+                <span>
+                    &copy; 2026 <strong>Mehmet Emin METİ</strong> tarafından
+                    <i class="fas fa-code footer-icon" style="color:#3498db;"></i> 
+                    ve 
+                    <i class="fas fa-heart footer-icon"></i> 
+                    ile tasarlandı.
+                </span>
+
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/emin_meti" target="_blank" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/mehmeteminmeti" target="_blank" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    
+                    <a href="https://github.com/EminMeti" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="emailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('emailModal')">&times;</span>
+            <h3>Email Değiştir</h3>
+            <div id="step1-email">
+                <div class="input-group">
+                    <label>Yeni Email Adresi:</label>
+                    <input type="email" id="newEmailInput" placeholder="ornek@mail.com">
+                </div>
+                <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+                    Güvenliğiniz için mevcut mail adresinize bir doğrulama kodu gönderilecektir.
+                </p>
+                <button id="sendCodeBtn" class="save-btn">Doğrulama Kodu Gönder</button>
+            </div>
+            <div id="step2-code" style="display: none;">
+                <div class="input-group">
+                    <label>Doğrulama Kodu:</label>
+                    <input type="text" id="verificationCodeInput" placeholder="6 haneli kod" maxlength="6" style="letter-spacing: 5px; text-align: center; font-size: 1.2em;">
+                </div>
+                <p id="codeTimer" style="font-size: 0.8em; text-align: center; color: #888;">Kod mevcut mailinize gönderildi.</p>
+                <button id="verifyAndSaveEmailBtn" class="save-btn" style="background-color: #27ae60;">Doğrula ve Kaydet</button>
+            </div>
+            <p id="emailMsg" class="modal-msg" style="text-align: center;"></p>
+        </div>
+    </div>
+
+    <div id="phoneModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('phoneModal')">&times;</span>
+            <h3>Telefon Değiştir</h3>
+            <div id="step1-phone">
+                <div class="input-group">
+                    <label>Yeni Telefon Numarası:</label>
+                    <input type="tel" id="newPhoneInput" placeholder="0 (5xx) xxx xx xx" maxlength="17">
+                </div>
+                <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+                    Numaranızı doğrulamak için bir SMS kodu gönderilecektir.
+                </p>
+                <button id="sendPhoneCodeBtn" class="save-btn">SMS Kodu Gönder</button>
+            </div>
+            <div id="step2-phone-code" style="display: none;">
+                <div class="input-group">
+                    <label>SMS Doğrulama Kodu:</label>
+                    <input type="text" id="phoneVerifyInput" placeholder="6 haneli kod" maxlength="6" style="letter-spacing: 5px; text-align: center; font-size: 1.2em;">
+                </div>
+                <p style="font-size: 0.8em; text-align: center; color: #888;">Kod telefonunuza gönderildi.</p>
+                <button id="verifyAndSavePhoneBtn" class="save-btn" style="background-color: #27ae60;">Doğrula ve Kaydet</button>
+            </div>
+            <p id="phoneMsg" class="modal-msg" style="text-align: center;"></p>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('passwordModal')">&times;</span>
+            <h3>Şifre Değiştir</h3>
+            <div class="input-group relative-group">
+                <label>Yeni Şifre:</label>
+                <input type="password" id="newPass1" placeholder="En az 6 karakter">
+                <i class="fas fa-eye toggle-modal-pass" data-target="newPass1"></i>
+            </div>
+            <div class="input-group relative-group">
+                <label>Yeni Şifre (Tekrar):</label>
+                <input type="password" id="newPass2" placeholder="Şifreyi doğrulayın">
+                <i class="fas fa-eye toggle-modal-pass" data-target="newPass2"></i>
+            </div>
+            <p id="passMsg" class="modal-msg" style="text-align: center;"></p>
+            <button id="savePassBtn" class="save-btn">Şifreyi Güncelle</button>
+        </div>
+    </div>
+
+    <script src="js/firebaseInit.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/hotkeys.js"></script>
+    <script src="js/userPages.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+            navigator.serviceWorker.register('service-worker.js').then(function(registration) {
+                // Kayıt başarılı, sessizce devam et
+            }, function(err) {
+                console.log('SW Hatası: ', err);
+            });
+            });
+        }
+    </script>
+    
+</body>
+</html>

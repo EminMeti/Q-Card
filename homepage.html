@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="theme-color" content="#34495e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#34495e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çalışma Uygulaması</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/flashcard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css"/>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/logo2.png" alt="Q-Card Logo">
+            </div>
+            
+            <div class="sidebar-header">
+                <h2>Konular</h2>
+                <div class="user-controls">
+                    <button id="profileBtn" title="Profil Ayarları">
+                        <i class="fas fa-user-cog"></i>
+                    </button>
+                    <button id="logoutBtn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <ul id="topicList">
+            </ul>
+            
+            <div class="review-links">
+                <h3>Gözden Geçir</h3>
+                <li id="showMarkedWrong" class="review-link" data-view="wrong">
+                    <i class="fas fa-exclamation-triangle"></i> Yapamadığım Sorular
+                </li>
+                <li id="showMarkedStar" class="review-link" data-view="star">
+                    <i class="fas fa-star"></i> Yıldızlı Sorular
+                </li>
+            </div>
+        </aside>
+
+        <div class="content-wrapper" style="padding: 20px 20px 0 20px">
+            
+        <div class="header">
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+                
+                <h1 id="topicTitle">Konu Başlığı</h1>
+
+                <div class="nav-controls">
+                    <button id="adminPanelBtn" class="admin-btn" style="display: none;" title="Yönetici Paneli">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div> 
+            </div>
+
+            <div id="studyView" class="view active">
+                <main class="main-content" style="margin-top: 35px;">
+                    <div class="card-area">
+                        <div class="card-container">
+                            <div id="flashCard" class="flashcard">
+                                
+                                <div class="card-face card-front">
+                                    <p id="questionText">Başlamak için sol menüden bir konu seçin.</p>
+                                    
+                                    <div class="speak-area" id="speakQuestionArea">
+                                        <button class="speak-btn" title="Soruyu Sesli Oku">
+                                            <i class="fas fa-volume-up"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card-face card-back">
+                                    <p id="answerText">Cevap burada görünecek.</p>
+
+                                    <div class="speak-area" id="speakAnswerArea">
+                                        <button class="speak-btn" title="Cevabı Sesli Oku">
+                                            <i class="fas fa-volume-up"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        
+                        <div class="card-controls">
+                            <button id="prevQuestion" class="q-nav-button"><i class="fas fa-chevron-left"></i></button>
+                            <span id="questionCounter" class="counter">0 / 0</span>
+                            <button id="nextQuestion" class="q-nav-button"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="action-icons">
+                        <button id="markWrong" class="action-button wrong-btn" title="Tekrar Çalış">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </button>
+                        <button id="markStar" class="action-button star-btn" title="Önemli Soru">
+                            <i class="fas fa-star"></i>
+                        </button>
+                    </div>
+                </main>
+            </div> 
+            
+            <div id="reviewView" class="view" style="display:none;">
+                <div id="reviewList" class="review-list"></div>
+            </div>
+
+            <footer class="app-footer">
+                <span>
+                    &copy; 2026 <strong>Mehmet Emin METİ</strong> tarafından
+                    <i class="fas fa-code footer-icon" style="color:#3498db;"></i> 
+                    ve 
+                    <i class="fas fa-heart footer-icon"></i> 
+                    ile tasarlandı.
+                </span>
+
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/emin_meti" target="_blank" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/mehmeteminmeti" target="_blank" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    
+                    <a href="https://github.com/EminMeti" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+
+    <script src="js/onboarding.js"></script>
+    <script src="js/hotkeys.js"></script>
+    <script src="js/firebaseInit.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+            navigator.serviceWorker.register('service-worker.js').then(function(registration) {
+                // Kayıt başarılı, sessizce devam et
+            }, function(err) {
+                console.log('SW Hatası: ', err);
+            });
+            });
+        }
+    </script>
+
+</body>
+</html>

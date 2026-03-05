@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="theme-color" content="#34495e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#34495e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+
+    <header class="admin-header">
+        <div class="header-left">
+            <button id="adminMenuToggle" class="admin-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="assets/logo2.png" alt="Q-Card Logo">
+        </div>
+        
+        <div class="header-title">YÖNETİCİ PANELİ</div>
+        
+        <div class="header-right">
+            <a href="homepage.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> <span>Uygulamaya Dön</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="admin-wrapper">
+        <aside class="sidebar-panel">
+            <div class="panel-head">
+                <h3>KONULAR</h3>
+            </div>
+            
+            <div class="add-box">
+                <input type="text" id="newTopicName" placeholder="Yeni Konu Adı...">
+                <button class="btn-add" onclick="addTopic()"><i class="fas fa-plus"></i></button>
+            </div>
+
+            <div class="scroll-area">
+                <ul id="adminTopicList" class="topic-list">
+                    <li style="justify-content:center; color:#999; padding:20px;">Yükleniyor...</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <div id="noSelectionOverlay" class="overlay-msg">
+                <i class="fas fa-mouse-pointer" style="font-size: 3rem; margin-bottom: 20px; color:#bdc3c7;"></i>
+                <div>İşlem yapmak için soldan bir konu seçin.</div>
+            </div>
+
+            <div id="questionsContent" style="display: none; height: 100%; flex-direction: column;">
+                
+                <div class="panel-head" style="border-radius: 8px 8px 0 0; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+                    <div>
+                        <h3 id="selectedTopicTitle">KONU BAŞLIĞI</h3>
+                        <span style="font-size: 0.8rem; color:#888;">Soru Yönetimi</span>
+                    </div>
+                    <button onclick="openJsonModal()" style="background:#8e44ad; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; display:flex; align-items:center; gap:5px; font-size:0.9rem;">
+                        <i class="fas fa-file-code"></i> JSON
+                    </button>
+                </div>
+
+                <div class="add-box" style="flex-direction: column; background: #fff; border-bottom: none; padding-bottom: 20px; flex-shrink:0;">
+                    <textarea id="newQuestionText" rows="2" placeholder="Soru metni..."></textarea>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newAnswerText" placeholder="Cevap...">
+                        <button class="btn-add" onclick="addQuestion()" style="padding: 10px 30px;">EKLE</button>
+                    </div>
+                </div>
+
+                <div class="scroll-area" id="adminQuestionList" style="padding-top: 10px; flex: 1; overflow-y: auto;">
+                </div>
+
+                <footer class="app-footer">
+                    <span>
+                        &copy; 2026 <strong>Mehmet Emin METİ</strong> tarafından
+                        <i class="fas fa-code footer-icon" style="color:#3498db;"></i> 
+                        ve 
+                        <i class="fas fa-heart footer-icon"></i> 
+                        ile tasarlandı.
+                    </span>
+
+                    <div class="footer-socials">
+                        <a href="https://www.instagram.com/emin_meti" target="_blank" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mehmeteminmeti" target="_blank" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/EminMeti" target="_blank" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </footer>
+
+            </div>
+        </main>
+
+    </div>
+
+    <div id="jsonModal" class="modal">
+        <div class="modal-box" style="width: 600px;">
+            <div class="modal-head" style="border-color: #8e44ad; color: #8e44ad;">Toplu Soru Yükle (JSON)</div>
+            <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; font-size: 0.85rem; color: #555; margin-bottom: 15px; border: 1px dashed #ccc;">
+                <strong>Örnek Format:</strong><br>
+                <code style="color:#c7254e; display:block; margin-top:5px;">
+                    [<br>
+                    &nbsp; { "q": "Soru 1 metni", "a": "Cevap 1" },<br>
+                    &nbsp; { "q": "Soru 2 metni", "a": "Cevap 2" }<br>
+                    ]
+                </code>
+            </div>
+            <div class="form-group">
+                <label>JSON Verisini Yapıştır:</label>
+                <textarea id="jsonInput" rows="10" placeholder='[ { "q": "...", "a": "..." } ]' style="font-family: monospace; font-size: 0.9rem;"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeJsonModal()" style="padding: 10px 20px; border:none; background:#ecf0f1; cursor:pointer; border-radius:5px; color:#333;">İptal</button>
+                <button onclick="uploadJsonData()" style="padding: 10px 20px; border:none; background:#8e44ad; color:white; cursor:pointer; border-radius:5px; font-weight:bold;">
+                    <i class="fas fa-upload"></i> Yükle
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-head">Soruyu Düzenle</div>
+            <input type="hidden" id="editQId">
+            <div class="form-group">
+                <label>Soru Metni:</label>
+                <textarea id="editQText" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Cevap:</label>
+                <input type="text" id="editAText">
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeEditModal()" style="padding: 10px 20px; border:none; background:#ecf0f1; cursor:pointer; border-radius:5px; color:#333;">İptal</button>
+                <button onclick="saveEditedQuestion()" style="padding: 10px 20px; border:none; background:#3498db; color:white; cursor:pointer; border-radius:5px; font-weight:bold;">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editTopicModal" class="modal">
+        <div class="modal-box" style="width: 400px;">
+            <div class="modal-head">Konu Adını Düzenle</div>
+            <input type="hidden" id="editTopicId">
+            <div class="form-group">
+                <label>Yeni Konu Adı:</label>
+                <input type="text" id="editTopicName">
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeTopicEditModal()" style="padding: 10px 20px; border:none; background:#ecf0f1; cursor:pointer; border-radius:5px; color:#333;">İptal</button>
+                <button onclick="saveEditedTopic()" style="padding: 10px 20px; border:none; background:#3498db; color:white; cursor:pointer; border-radius:5px; font-weight:bold;">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="js/firebaseInit.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+            navigator.serviceWorker.register('service-worker.js').then(function(registration) {
+                // Kayıt başarılı, sessizce devam et
+            }, function(err) {
+                console.log('SW Hatası: ', err);
+            });
+            });
+        }
+    </script>
+
+</body>
+</html>
