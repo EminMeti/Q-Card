@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quiz-app-v8'; // Sürümü güncelledik ki eski hatalı önbelleği silsin
+const CACHE_NAME = 'Qcard-v1'; // Sürümü güncelledik ki eski hatalı önbelleği silsin
 
 // YENİ KLASÖR YAPISINA GÖRE GÜNCELLENMİŞ LİSTE
 const urlsToCache = [
