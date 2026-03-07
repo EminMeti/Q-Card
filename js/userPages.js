@@ -171,19 +171,35 @@ document.addEventListener('keydown', function(event) {
 
 
 // ==========================================
-// 4. TELEFON GÜNCELLEME (RECAPTCHA & SMS)
+// 4. TELEFON GÜNCELLEME (RECAPTCHA & SMS) - 503 HATASINA KARŞI GÜÇLENDİRİLDİ
 // ==========================================
 let confirmationResult = null;
 let pendingNewPhone = null;
 
 function setupRecaptcha() {
-    if (!window.recaptchaVerifier) {
-        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-            'size': 'invisible',
-            'callback': (response) => {},
-            'expired-callback': () => {}
-        });
+    // Eğer önceden var olan ama çökmüş (destroyed) bir reCAPTCHA varsa, önce onun enkazını temizle
+    if (window.recaptchaVerifier) {
+        try {
+            window.recaptchaVerifier.clear();
+        } catch (e) {
+            console.warn("Eski reCAPTCHA temizlenirken ufak bir sorun oldu (önemsiz):", e);
+        }
+        window.recaptchaVerifier = null;
     }
+
+    // Yepyeni, taze bir reCAPTCHA oluştur (Her denemede sıfırdan başla)
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+        'size': 'invisible',
+        'callback': (response) => {},
+        'expired-callback': () => {
+             // Zaman aşımına uğrarsa butonu tekrar aktif et
+             const btn = document.getElementById('sendPhoneCodeBtn');
+             if(btn) {
+                 btn.disabled = false;
+                 btn.textContent = "Tekrar Dene";
+             }
+        }
+    });
 }
 
 const phoneInputModal = document.getElementById('newPhoneInput');
@@ -223,6 +239,7 @@ if (sendPhoneBtn) {
         msg.textContent = "Sunucuyla iletişim kuruluyor...";
         msg.style.color = "#666";
 
+        // Her tıklamada sıfırdan taze reCAPTCHA kur (503 çökmesini engeller)
         setupRecaptcha();
         const appVerifier = window.recaptchaVerifier;
 
@@ -242,12 +259,24 @@ if (sendPhoneBtn) {
                 sendPhoneBtn.disabled = false;
                 sendPhoneBtn.textContent = "Tekrar Dene";
                 
-                if (error.code === 'auth/quota-exceeded') msg.textContent = "SMS kotası doldu.";
-                else if (error.code === 'auth/invalid-phone-number') msg.textContent = "Geçersiz numara.";
-                else msg.textContent = "Hata: " + error.message;
+                // Hata yakalama mesajları detaylandırıldı (Özellikle 503 Backend Error için)
+                if (error.code === 'auth/quota-exceeded') {
+                    msg.textContent = "SMS kotası doldu. Lütfen daha sonra tekrar deneyin.";
+                } else if (error.code === 'auth/invalid-phone-number') {
+                    msg.textContent = "Geçersiz numara. Lütfen kontrol edin.";
+                } else if (error.message.includes('503') || error.message.includes('Error code: 39') || error.code === 'auth/internal-error') {
+                    msg.textContent = "Sunucu/Operatör SMS gönderimini engelledi. (Spam Koruması). Lütfen daha sonra tekrar deneyin.";
+                } else {
+                    msg.textContent = "Hata: " + error.message;
+                }
                 
                 msg.style.color = "red";
-                if (window.recaptchaVerifier) window.recaptchaVerifier.clear();
+                
+                // Hata alındığında bozulan reCAPTCHA'yı tamamen sil ki diğer denemede JS çökmesin!
+                if (window.recaptchaVerifier) {
+                    try { window.recaptchaVerifier.clear(); } catch(e){}
+                    window.recaptchaVerifier = null;
+                }
             });
     });
 }
@@ -329,7 +358,12 @@ function resetPhoneUI() {
     if (input) input.value = "";
     if (codeInput) codeInput.value = "";
     if (msg) msg.textContent = "";
-    if (window.recaptchaVerifier) window.recaptchaVerifier.clear();
+    
+    // Modal kapanırken o anki reCAPTCHA izlerini sil (RAM tasarrufu ve temiz başlangıç)
+    if (window.recaptchaVerifier) {
+        try { window.recaptchaVerifier.clear(); } catch(e){}
+        window.recaptchaVerifier = null;
+    }
 }
 
 
